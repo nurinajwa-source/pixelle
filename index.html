@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Capture your favourite moments with Pixelle, a free aesthetic online photobooth.">
+    <title>Pixelle — Capture. Create. Cherish.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">pixelle<span>.</span></a>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#photobooth">Photobooth</a>
+            <a href="#frames">Frames</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#photobooth" class="nav-button">Get Started</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR LITTLE CREATIVE SPACE</span>
+
+                <h1>Little moments.<br>Beautiful memories.</h1>
+
+                <p>
+                    Capture your favourite moments, personalise your
+                    photo strips and turn everyday memories into
+                    something worth keeping.
+                </p>
+
+                <a href="#photobooth" class="primary-button">
+                    Start Photobooth
+                </a>
+
+                <p class="small-text">
+                    Free to use · No sign-up required
+                </p>
+            </div>
+
+            <div class="hero-visual">
+                <div class="photo-strip">
+                    <div class="photo-placeholder">♡</div>
+                    <div class="photo-placeholder">✿</div>
+                    <div class="photo-placeholder">☆</div>
+                    <div class="photo-placeholder">♡</div>
+                    <span>made with pixelle.</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="photobooth" class="booth-section">
+
+            <span class="eyebrow">MAKE IT YOURS</span>
+            <h2>Ready, set, smile!</h2>
+            <p>Your personal photobooth, wherever you are.</p>
+
+            <div class="booth-layout">
+
+                <div class="camera-panel">
+                    <div class="camera-container">
+                        <video id="camera" autoplay playsinline muted></video>
+                        <div id="camera-placeholder">
+                            Your camera preview
+                        </div>
+                        <div id="countdown"></div>
+                    </div>
+
+                    <div class="camera-buttons">
+                        <button id="start-camera">Enable Camera</button>
+                        <button id="capture" disabled>Take Photos</button>
+                        <button id="switch-camera" disabled>Switch Camera</button>
+                    </div>
+
+                    <label for="upload-photos">Or upload your photos</label>
+                    <input type="file" id="upload-photos"
+                           accept="image/*" multiple>
+
+                    <p id="status" aria-live="polite"></p>
+                </div>
+
+                <div class="settings-panel">
+                    <h3>Customise your photos</h3>
+
+                    <label for="photo-count">Number of photos</label>
+                    <select id="photo-count">
+                        <option value="2">2 Photos</option>
+                        <option value="4" selected>4 Photos</option>
+                        <option value="6">6 Photos</option>
+                    </select>
+
+                    <label for="timer">Countdown</label>
+                    <select id="timer">
+                        <option value="3">3 Seconds</option>
+                        <option value="5">5 Seconds</option>
+                        <option value="10">10 Seconds</option>
+                    </select>
+
+                    <label for="filter">Photo filter</label>
+                    <select id="filter">
+                        <option value="none">Original</option>
+                        <option value="grayscale(100%)">Black & White</option>
+                        <option value="sepia(60%)">Vintage</option>
+                        <option value="brightness(110%) saturate(80%)">
+                            Soft Glow
+                        </option>
+                    </select>
+
+                    <label for="frame-color">Frame colour</label>
+                    <input type="color" id="frame-color" value="#f5dce7">
+
+                    <label for="custom-text">Custom text</label>
+                    <input type="text" id="custom-text"
+                           maxlength="40"
+                           placeholder="made with love ♡">
+
+                    <button id="reset">Start Over</button>
+                </div>
+
+                <div class="result-panel">
+                    <h3>Your photo strip</h3>
+                    <canvas id="photo-strip" width="600" height="1800"></canvas>
+                    <button id="download" disabled>Download Photos</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="frames" class="frames-section">
+            <span class="eyebrow">A FRAME FOR EVERY MOOD</span>
+            <h2>Find your aesthetic.</h2>
+
+            <div class="frames-grid">
+                <button class="frame-option" data-color="#f5dce7">
+                    Soft Pink
+                </button>
+                <button class="frame-option" data-color="#e9dff5">
+                    Lavender
+                </button>
+                <button class="frame-option" data-color="#dde8d8">
+                    Sage Green
+                </button>
+                <button class="frame-option" data-color="#fff8ee">
+                    Vanilla Cream
+                </button>
+                <button class="frame-option" data-color="#222222">
+                    Classic Black
+                </button>
+                <button class="frame-option" data-color="#ffffff">
+                    Minimal White
+                </button>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>Made for your little moments.</h2>
+            <p>
+                Pixelle is a creative space for capturing memories.
+                Your photos are processed directly in your browser,
+                without needing to upload them to a server.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">pixelle.</a>
+        <p>Capture. Create. Cherish.</p>
+        <p>&copy; 2027 Pixelle. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
