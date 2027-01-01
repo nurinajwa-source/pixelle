@@ -4,13 +4,16 @@ import { renderGift, themes } from './gift.js';
 const $=id=>document.getElementById(id);
 const form=$('studio-form'), entries=$('entries'), status=$('studio-status'), preview=$('preview');
 const params=new URLSearchParams(location.search);
-let type=types.includes(params.get('type'))?params.get('type'):'letter';
+const routes={letter:'letters.html',surprise:'surprise.html',countdown:'countdown.html',memory:'memory.html'};
+const initialType=document.body.dataset.studioType;
+let type=types.includes(params.get('type'))?params.get('type'):types.includes(initialType)?initialType:'letter';
+const routeFor=t=>'./'+(routes[t]||routes.letter);
 let id=params.get('id');let currentUser=null,ready=false,busy=false,loaded=false,loadError=false;
 const descriptions={letter:'Write something meaningful and send it to someone special.',surprise:'Create a gift with little messages to reveal one at a time.',countdown:'Count down to an upcoming birthday, anniversary or special day.',memory:'Write a collection of favourite memories and keep them together.'};
 
 function setStatus(t,ok=false){status.textContent=t;status.classList.toggle('ok',ok);}
 function updateType(){
-  $('studio-heading').textContent=(id?'Edit ':'')+labels[type];$('studio-description').textContent=descriptions[type];
+  $('studio-heading').textContent=(id?'Edit ':'')+labels[type];$('studio-description').textContent=descriptions[type];document.title=labels[type]+' | Pixelle';
   document.querySelectorAll('[data-type]').forEach(a=>{a.classList.toggle('active',a.dataset.type===type);if(id)a.hidden=a.dataset.type!==type;});
   $('date-field').hidden=type!=='countdown';$('target').required=type==='countdown';
   $('entry-field').hidden=!['surprise','memory'].includes(type);
@@ -63,7 +66,7 @@ form.addEventListener('submit',async e=>{
   if(['surprise','memory'].includes(type)&&!record.items.length){setStatus('Add at least one note or memory.');return;}
   if(!currentUser){
     try{sessionStorage.setItem('pixelleDraft',JSON.stringify(record));}catch{}
-    const next='./letters.html?type='+encodeURIComponent(type);
+    const next=routeFor(type);
     location.href='./login.html?next='+encodeURIComponent(next);return;
   }
   busy=true;$('save').disabled=true;setStatus('Saving…',true);
@@ -79,7 +82,7 @@ $('copy-link').addEventListener('click',async()=>{try{await copyText($('share-ur
 watchAuth(async user=>{
   ready=true;currentUser=user;
   if(id&&!loaded){
-    if(!user){location.replace('./login.html?next='+encodeURIComponent('./letters.html?id='+encodeURIComponent(id)));return;}
+    if(!user){location.replace('./login.html?next='+encodeURIComponent(routeFor(type)+'?id='+encodeURIComponent(id)));return;}
     $('save').disabled=true;
     try{
       const record=await getCreation(id);

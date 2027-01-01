@@ -17,7 +17,9 @@ async function load(){
       const info=node('p',(labels[record.type]||'Creation')+' · To '+(record.recipient||'—'),'small');
       const updated=record.updatedAt?.toDate?.();const date=node('p',updated?'Updated '+updated.toLocaleDateString():'Saved','small');
       const actions=node('div',undefined,'actions');
-      actions.append(link('Edit','./letters.html?id='+encodeURIComponent(record.id),'btn'),link('Open',shareURL(record.id)));
+      const editPages={letter:'letters.html',surprise:'surprise.html',countdown:'countdown.html',memory:'memory.html'};
+      const editPage=Object.hasOwn(editPages,record.type)?editPages[record.type]:'letters.html';
+      actions.append(link('Edit','./'+editPage+'?id='+encodeURIComponent(record.id),'btn'),link('Open',shareURL(record.id)));
       if(record.isPublic)actions.append(button('Copy link',async()=>{try{await copyText(shareURL(record.id));tell('Link copied.',true);}catch(e){tell(e.message);}}));
       actions.append(button(record.isPublic?'Make private':'Enable sharing',async()=>{
         if(!record.isPublic&&!confirm('Anyone with the link will be able to read this creation. Enable sharing?'))return;

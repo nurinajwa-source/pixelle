@@ -10,8 +10,8 @@ let nextPage = './dashboard.html';
 try {
   if(nextParam) {
     const candidate = new URL(nextParam, location.href);
-    const allowed = new URL('./letters.html', location.href);
-    if(candidate.origin === allowed.origin && candidate.pathname === allowed.pathname) nextPage = candidate.href;
+    const allowed = ['letters.html','surprise.html','countdown.html','memory.html'].map(name=>new URL('./'+name,location.href));
+    if(allowed.some(url=>candidate.origin===url.origin&&candidate.pathname===url.pathname)) nextPage=candidate.href;
   }
 } catch {}
 if(nextParam) document.querySelectorAll('.auth-footer a').forEach(a => {
