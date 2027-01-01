@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600&display=swap');
+/* Editor-only controls */
+.letter-template-section{margin:20px 0 18px}
+.letter-template-section h3{font-size:16px;margin-bottom:4px}
+.letter-template-section .note{margin-top:0}
+.letter-templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.letter-template{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;padding:8px;background:#ffffff09;border:1px solid #ffffff24;border-radius:12px;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.letter-template[aria-pressed=true]{border-color:#d6baf6;background:#d6baf61c}
+.letter-template:hover{background:#ffffff13}
+.letter-template-art{width:52px;height:52px;display:grid;place-items:center;background:var(--letter-bg);border-radius:9px;flex:none;overflow:hidden}
+.letter-template-envelope{width:33px;height:23px;position:relative;display:grid;place-items:center;background:var(--letter-env);border-radius:3px;box-shadow:0 2px 6px #0003}
+.letter-template-envelope:before{content:"";position:absolute;inset:0;background:var(--letter-flap);clip-path:polygon(0 0,100% 0,50% 69%)}
+.letter-template-envelope span{z-index:1;color:white;background:var(--letter-seal);height:14px;width:14px;border-radius:50%;font-size:10px;display:grid;place-items:center}
+.letter-template-name{min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.letter-template-name strong{font-size:12px;overflow-wrap:normal}
+.letter-template-name small{font-size:11px;color:var(--muted);overflow-wrap:normal}
+.letter-appearance{border:1px solid #ffffff24;padding:12px 14px 14px;border-radius:14px;margin:16px 0}
+.letter-appearance summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--text)}
+.letter-option-grid{margin-top:15px;gap:12px}
+.letter-option-grid .field{margin:0}
+.letter-option-grid select{padding:9px 10px;font-size:13px}
+.letter-color-grid{margin-top:16px;gap:10px}
+.letter-color-control{padding:10px;border:1px solid #ffffff20;border-radius:10px;min-width:0}
+.letter-color-control .check-row{font-size:12px;line-height:1.4}
+.letter-color-control input[type=color]{display:block;width:100%;height:34px;border:1px solid #ffffff28;padding:3px;border-radius:7px;background:#ffffff14;margin-top:10px;cursor:pointer}
+.letter-preview-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.letter-preview-tabs button{padding:9px 10px;min-height:36px;font-size:12px}
+.letter-preview-tabs button[aria-pressed=true]{color:#21182d;background:#d1b8f5;border-color:#d1b8f5}
+/* Letter viewer & live preview. Safe palette values come from letter-design.js. */
+.gift-preview.letter-experience{position:relative;isolation:isolate;overflow:hidden;background:var(--letter-bg);color:var(--letter-copy);padding:36px clamp(14px,4vw,32px) 26px;gap:15px;min-height:360px}
+.letter-experience .letter-heading{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4.8vw,40px);line-height:1.2;font-weight:500;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere;color:var(--letter-copy)}
+.letter-experience .letter-for{font-size:13px;color:var(--letter-copy);opacity:.9;margin:0}
+.letter-experience .letter-brand{font-size:11px;letter-spacing:.02em;color:var(--letter-copy);opacity:.8;margin-top:6px}
+.letter-experience .letter-action{background:var(--letter-seal);color:var(--letter-sealText);border:1px solid #ffffff45;min-height:44px;border-radius:999px;padding:11px 20px;font-weight:700;font-size:13px;box-shadow:0 6px 17px #0001;z-index:2}
+.letter-experience .letter-action:hover{filter:brightness(1.08)}
+.letter-experience .letter-close{color:var(--letter-copy);border:1px solid currentColor;background:transparent;box-shadow:none}
+.letter-stage{width:min(265px,90%);height:clamp(164px,35vw,195px);position:relative;perspective:900px;margin:12px auto 0;isolation:isolate}
+.letter-envelope{position:absolute;inset:30px 0 0;isolation:isolate;filter:drop-shadow(0 13px 14px #0002)}
+.l-envelope-back{position:absolute;inset:0;background:var(--letter-env);border-radius:10px;z-index:1}
+.l-envelope-paper{position:absolute;left:9%;right:9%;top:8%;height:84%;background:var(--letter-paper);border-radius:5px;box-shadow:0 3px 10px #0002;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:translateY(0);transition:transform .58s cubic-bezier(.22,.8,.32,1)}
+.l-envelope-paper span{font-size:22px;color:var(--letter-ink);opacity:.7}
+.l-envelope-paper i{height:2px;background:var(--letter-ink);opacity:.22;width:43%;border-radius:4px}
+.l-envelope-paper i:last-child{width:28%}
+.l-envelope-flap{position:absolute;inset:0;background:var(--letter-flap);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transform:rotateX(0);z-index:5;border-radius:10px;transition:transform .46s ease,z-index 0s}
+.l-envelope-fold{position:absolute;inset:0;background:var(--letter-fold);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3;border-radius:10px}
+.l-envelope-bottom{position:absolute;inset:0;background:var(--letter-env);clip-path:polygon(0 100%,50% 43%,100% 100%);z-index:4;border-radius:10px}
+.l-envelope-seal{position:absolute;top:43%;left:50%;width:42px;height:42px;transform:translateX(-50%);border-radius:50%;background:var(--letter-seal);color:#fff;display:grid;place-items:center;font-size:26px;font-family:Georgia,serif;z-index:6;box-shadow:inset 0 0 0 2px #ffffff30,0 3px 9px #0002;transition:opacity .3s,transform .3s}
+.letter-envelope[data-envelope=ribbon] .l-envelope-seal{border-radius:6px;width:60px;height:30px;font-size:29px;box-shadow:none;background:var(--letter-seal)}
+.letter-envelope[data-envelope=ribbon]:before{content:"";position:absolute;inset:0 44%;background:var(--letter-flap);z-index:5;opacity:.7;border-radius:2px}
+.letter-envelope[data-envelope=floral] .l-envelope-seal{color:#fff9ed;font-size:29px;border-radius:45% 55% 40% 60%}
+.letter-envelope[data-envelope=stamp] .l-envelope-seal{top:12%;left:78%;width:36px;height:43px;border-radius:2px;font-size:20px;box-shadow:inset 0 0 0 3px #fff8e4;transform:translateX(-50%) rotate(7deg)}
+.letter-stage.opening .l-envelope-seal{opacity:0;transform:translateX(-50%) scale(.58)}
+.letter-stage.opening .l-envelope-flap{transform:rotateX(175deg);transition:transform .46s ease,z-index 0s .25s;z-index:1}
+.letter-stage.opening .l-envelope-paper{transform:translateY(-66%);transition-delay:.25s}
+.letter-stage.opening{animation:letter-stage-away .27s .76s forwards ease}
+@keyframes letter-stage-away{to{opacity:0;transform:translateY(-10px) scale(.94)}}
+.letter-experience .letter-paper{position:relative;background:var(--letter-paper);color:var(--letter-ink);border-radius:8px;padding:32px clamp(18px,4vw,32px);width:100%;max-width:535px;box-shadow:0 15px 36px #0002;border:1px solid #0000000e;text-align:left;overflow:hidden;overflow-wrap:anywhere;isolation:isolate;outline:none}
+.letter-paper.revealing{animation:letter-paper-in .6s cubic-bezier(.16,.84,.29,1) both}
+@keyframes letter-paper-in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-paper .letter-paper-content{position:relative;z-index:1}
+.letter-paper .letter-paper-greeting{font-family:inherit;font-size:clamp(23px,4vw,31px);line-height:1.25;margin:0;color:inherit;letter-spacing:0}
+.letter-paper .letter-paper-message{font-family:inherit;font-size:18px;line-height:1.7;white-space:pre-wrap;margin:18px 0 0;color:inherit}
+.letter-paper .letter-paper-signature{font-size:18px;line-height:1.6;font-family:inherit;white-space:pre-wrap;margin:24px 0 0;color:inherit}
+.letter-paper[data-font=serif]{font-family:Georgia,'Times New Roman',serif}
+.letter-paper[data-font=handwritten]{font-family:'Caveat','Segoe Print','Bradley Hand',cursive}
+.letter-paper[data-font=handwritten] .letter-paper-message,.letter-paper[data-font=handwritten] .letter-paper-signature{font-size:26px;line-height:1.35}
+.letter-paper[data-font=handwritten] .letter-paper-greeting{font-size:32px}
+.letter-paper[data-font=script]{font-family:'Dancing Script','Brush Script MT','Segoe Print',cursive}
+.letter-paper[data-font=script] .letter-paper-message,.letter-paper[data-font=script] .letter-paper-signature{font-size:24px;line-height:1.55}
+.letter-paper[data-font=modern]{font-family:'DM Sans',Arial,sans-serif}
+.letter-paper[data-font=modern] .letter-paper-message{font-size:16px}
+.letter-paper[data-font=typewriter]{font-family:'Courier New',monospace}
+.letter-paper[data-font=typewriter] .letter-paper-message{font-size:15px}
+.letter-paper-deco{position:absolute;color:var(--letter-ink);opacity:.16;font-size:43px;line-height:1;pointer-events:none;font-family:Georgia,serif}
+.letter-paper-deco.top{right:10px;top:7px;transform:rotate(12deg)}
+.letter-paper-deco.bottom{left:6px;bottom:5px;transform:rotate(-12deg)}
+.letter-paper[data-decoration=confetti] .letter-paper-deco,.letter-paper[data-decoration=flowers] .letter-paper-deco{opacity:.25}
+.letter-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.letter-particle{position:absolute;left:var(--x);top:var(--y);font-family:Arial,sans-serif;font-size:var(--sz);color:var(--particle);animation:letter-float var(--dur) cubic-bezier(.08,.65,.3,1) var(--delay) both;will-change:transform,opacity}
+.letter-effects.confetti .letter-particle{width:9px;height:15px;border-radius:2px;background:var(--particle);animation-name:letter-confetti}
+@keyframes letter-float{0%{transform:translate(0,30px) scale(.4) rotate(0);opacity:0}17%{opacity:.9}85%{opacity:.55}100%{transform:translate(var(--drift),-150px) scale(1.15) rotate(var(--rot));opacity:0}}
+@keyframes letter-confetti{0%{transform:translate(0,-40px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--drift),250px) rotate(var(--rot));opacity:0}}
+.view-wrap .gift-preview.letter-experience{min-height:475px}
+@media(max-width:500px){
+ .letter-template{gap:6px;padding:6px}.letter-template-art{width:40px;height:45px}.letter-template-envelope{width:27px;height:19px}
+ .letter-template-name strong{font-size:11px}.letter-template-name small{font-size:10px}
+ .letter-option-grid,.letter-color-grid{grid-template-columns:1fr}
+ .gift-preview.letter-experience{padding:28px 13px 22px}
+ .letter-stage{height:176px}
+ .letter-paper .letter-paper-message{font-size:17px}
+ .view-wrap .gift-preview.letter-experience{min-height:370px}
+}
+@media(prefers-reduced-motion:reduce){.letter-stage,.letter-paper,.letter-particle{animation:none!important;transition:none!important}.letter-effects{display:none!important}}

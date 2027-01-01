@@ -1,18 +1,21 @@
 import { watchAuth } from './auth.js';
 import { types, labels, saveCreation, getCreation, shareURL, copyText } from './creations.js';
 import { renderGift, themes } from './gift.js';
+import { mountLetterStudio } from './letter-studio.js';
 const $=id=>document.getElementById(id);
 const form=$('studio-form'), entries=$('entries'), status=$('studio-status'), preview=$('preview');
 const params=new URLSearchParams(location.search);
 const routes={letter:'letters.html',surprise:'surprise.html',countdown:'countdown.html',memory:'memory.html'};
 const initialType=document.body.dataset.studioType;
 let type=types.includes(params.get('type'))?params.get('type'):types.includes(initialType)?initialType:'letter';
-const routeFor=t=>'./'+(routes[t]||routes.letter);
+const routeFor=t=>initialType?'./'+(routes[t]||routes.letter):'./letters.html?type='+encodeURIComponent(t);
 let id=params.get('id');let currentUser=null,ready=false,busy=false,loaded=false,loadError=false;
+const letterStudio=mountLetterStudio(form,preview,refresh);
 const descriptions={letter:'Write something meaningful and send it to someone special.',surprise:'Create a gift with little messages to reveal one at a time.',countdown:'Count down to an upcoming birthday, anniversary or special day.',memory:'Write a collection of favourite memories and keep them together.'};
 
 function setStatus(t,ok=false){status.textContent=t;status.classList.toggle('ok',ok);}
 function updateType(){
+  letterStudio.setType(type);
   $('studio-heading').textContent=(id?'Edit ':'')+labels[type];$('studio-description').textContent=descriptions[type];document.title=labels[type]+' | Pixelle';
   document.querySelectorAll('[data-type]').forEach(a=>{a.classList.toggle('active',a.dataset.type===type);if(id)a.hidden=a.dataset.type!==type;});
   $('date-field').hidden=type!=='countdown';$('target').required=type==='countdown';
@@ -31,12 +34,17 @@ function addEntry(value=''){
 function data(){
   const local=$('target').value;
   const timestamp=local?new Date(local):null;
-  return {type,title:$('title').value.trim(),recipient:$('recipient').value.trim(),sender:$('sender').value.trim(),theme:themes.includes($('theme').value)?$('theme').value:'aurora',message:$('message').value.trim(),items:['surprise','memory'].includes(type)?[...entries.querySelectorAll('textarea')].map(x=>x.value.trim()).filter(Boolean):[],targetAt:type==='countdown'&&timestamp&&Number.isFinite(timestamp.getTime())?timestamp.toISOString():'',isPublic:$('isPublic').checked};
+  const record={type,title:$('title').value.trim(),recipient:$('recipient').value.trim(),sender:$('sender').value.trim(),theme:themes.includes($('theme').value)?$('theme').value:'aurora',message:$('message').value.trim(),items:['surprise','memory'].includes(type)?[...entries.querySelectorAll('textarea')].map(x=>x.value.trim()).filter(Boolean):[],targetAt:type==='countdown'&&timestamp&&Number.isFinite(timestamp.getTime())?timestamp.toISOString():'',isPublic:$('isPublic').checked};
+  if(type==='letter')record.design=letterStudio.read();
+  return record;
 }
-function refresh(){renderGift(preview,data());}
+function refresh(){renderGift(preview,data(),{initiallyOpen:type==='letter'&&letterStudio.isOpened(),onLetterStateChange:letterStudio.setOpened});}
 function localDate(iso){const d=new Date(iso);if(!Number.isFinite(d.getTime()))return '';return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
 function fill(record){
   type=types.includes(record.type)?record.type:'letter';
+  updateType();
+  letterStudio.write(record.design);
+  letterStudio.setOpened(false);
   for(const key of ['title','recipient','sender','theme','message'])$(key).value=record[key]|| (key==='theme'?'aurora':'');
   $('isPublic').checked=record.isPublic===true;
   $('target').value=record.targetAt?localDate(record.targetAt):'';
@@ -57,6 +65,7 @@ function loadDraft(){
 updateType();loadDraft();refresh();
 $('add-entry').addEventListener('click',()=>{addEntry();refresh();});
 form.addEventListener('input',refresh);
+form.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))refresh();});
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||loadError)return;
   if(!ready){setStatus('Connecting to Firebase… Please wait.');return;}
@@ -82,7 +91,7 @@ $('copy-link').addEventListener('click',async()=>{try{await copyText($('share-ur
 watchAuth(async user=>{
   ready=true;currentUser=user;
   if(id&&!loaded){
-    if(!user){location.replace('./login.html?next='+encodeURIComponent(routeFor(type)+'?id='+encodeURIComponent(id)));return;}
+    if(!user){location.replace('./login.html?next='+encodeURIComponent(routeFor(type)+(routeFor(type).includes('?')?'&':'?')+'id='+encodeURIComponent(id)));return;}
     $('save').disabled=true;
     try{
       const record=await getCreation(id);
