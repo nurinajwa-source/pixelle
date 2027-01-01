@@ -3,7 +3,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  apiKey: "AIzaSyCVHFYcrBfESO5WppCjxJa1g4phaXeqw7U",
   authDomain: "pixelle-433e7.firebaseapp.com",
   projectId: "pixelle-433e7",
   storageBucket: "pixelle-433e7.firebasestorage.app",
